@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Black Event — Инструктаж по работе с ботом</title>
 <meta name="description" content="Актуальное руководство по работе с VK-ботом Black Event для проведения мероприятий на сервере CHILLI." />
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114958219', 'ym');
+
+    ym(114958219, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114958219" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 <style>
   :root {
     --bg: #F6F7F8;
@@ -808,6 +821,9 @@ function showToast(msg) {
 }
 function copyText(txt, msg) {
   navigator.clipboard.writeText(txt).then(() => showToast(msg || "Скопировано: " + txt.trim()));
+  if (typeof ym === "function") {
+    ym(114958219, "reachGoal", msg ? "copy_template" : "copy_command");
+  }
 }
 
 function demoDone() {
@@ -816,6 +832,7 @@ function demoDone() {
   st.textContent = "✅ МП проведено • засчитано в статистику";
   document.getElementById("demoBtns").style.display = "none";
   document.getElementById("demoReset").style.display = "inline-block";
+  if (typeof ym === "function") ym(114958219, "reachGoal", "demo_done");
 }
 function demoCancel() {
   const st = document.getElementById("demoStatus");
@@ -823,6 +840,7 @@ function demoCancel() {
   st.textContent = "⛔ Отменено • причина: «Недостаточно игроков»";
   document.getElementById("demoBtns").style.display = "none";
   document.getElementById("demoReset").style.display = "inline-block";
+  if (typeof ym === "function") ym(114958219, "reachGoal", "demo_cancel");
 }
 function demoReset() {
   const st = document.getElementById("demoStatus");
