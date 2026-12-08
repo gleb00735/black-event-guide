@@ -481,6 +481,118 @@
   .notice strong { display: block; margin-bottom: 4px; font-size: 14.5px; }
   .notice p { margin: 0; font-size: 13.5px; color: var(--text-2); }
 
+  /* FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .faq-item summary {
+    padding: 15px 18px;
+    font-weight: 700;
+    font-size: 14.5px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-3);
+    transition: transform 0.15s;
+  }
+  .faq-item[open] summary::after { content: "−"; color: var(--text); }
+  .faq-answer {
+    padding: 0 18px 16px;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  /* Changelog */
+  .changelog {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cl-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .cl-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .cl-date {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-2);
+  }
+  .cl-ver {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--blue-bg);
+    color: var(--blue);
+  }
+  .cl-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--text-2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Feedback banner */
+  .feedback-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .feedback-card h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+  }
+  .feedback-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-2);
+    max-width: 580px;
+  }
+
   /* Footer */
   .footer {
     margin-top: 48px;
@@ -557,7 +669,8 @@
       <a class="nav-link" href="#commands">Команды</a>
       <a class="nav-link" href="#schedule">Статистика и ТОП</a>
       <a class="nav-link" href="#admin">Для админов</a>
-      <a class="nav-link" href="#notes">Важно</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="nav-link" href="#changelog">Обновления</a>
     </div>
     <button id="themeBtn" class="btn" onclick="toggleTheme()">🌙 Тема</button>
   </div>
@@ -812,6 +925,102 @@
         <strong>🎛️ Inline-кнопки</strong>
         <p>Кнопки «Проведено» и «Отменить» прикреплены прямо к карточке МП, не захламляют клавиатуру и исчезают сразу после обработки.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">6</span> Частые вопросы (FAQ)</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Почему бот не создал карточку МП из моего сообщения?</summary>
+        <div class="faq-answer">
+          Обычно причина одна из двух: либо в сообщении не <strong>4 строки</strong> (нужно: Ник, Название МП, Время, Количество игроков — каждое с новой строки), либо у вас уже достигнут лимит активных незавершённых МП. Чтобы сбросить зависшие МП, отправьте <code>/clear_my</code>.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Почему я не могу нажать кнопку «Проведено» или «Отменить»?</summary>
+        <div class="faq-answer">
+          Кнопками карточки может управлять только её автор или администратор бота. Если нужно закрыть чужое зависшее МП — попросите администратора беседы.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Как получить файл со всеми моими МП для отчётности?</summary>
+        <div class="faq-answer">
+          Отправьте команду <code>/mylogs</code> в любой беседе с ботом или ему в ЛС — бот сформирует подробный <code>.txt</code> отчёт за последние <strong>15 дней</strong> (со сводкой, длительностью каждого МП и статистикой по дням). Для быстрого просмотра за 7 дней можно открыть ЛС боту и нажать <code>/start</code> → «Логи».
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Когда обнуляется рейтинг и дневная статистика?</summary>
+        <div class="faq-answer">
+          Дневная статистика подводится и обнуляется каждый день в <strong>00:00 МСК</strong>. Месячный рейтинг администраторов (ТОП-10) подводит итоги в последний день месяца в <strong>23:59 МСК</strong> и обнуляется <strong>1-го числа в 00:00 МСК</strong>.
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Бот не удаляет моё сообщение после создания МП — что делать?</summary>
+        <div class="faq-answer">
+          Убедитесь, что боту выданы <strong>права администратора</strong> в настройках беседы VK. Без них VK API не разрешает боту удалять сообщения участников.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7. CHANGELOG -->
+  <section id="changelog">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">7</span> История обновлений</h2>
+    </div>
+    <div class="changelog">
+      <div class="cl-item">
+        <div class="cl-head">
+          <span class="cl-date">08.12.2026</span>
+          <span class="cl-ver">v2.0</span>
+          <strong>Подробные логи за 15 дней, новый инструктаж и надёжность</strong>
+        </div>
+        <ul class="cl-list">
+          <li>Добавлена команда <code>/mylogs</code> — подробный <code>.txt</code> отчёт по активности за 15 дней (сводка, средняя длительность МП, топ форматов, активность по дням).</li>
+          <li>Обновлено приветственное сообщение для новых участников, добавлена поддержка входа по инвайт-ссылке.</li>
+          <li>Запущена эта интерактивная веб-страница руководства с примером карточки и поиском по командам.</li>
+          <li>Усилена система резервного копирования БД с проверкой целостности и авто-выгрузкой в облако.</li>
+        </ul>
+      </div>
+      <div class="cl-item">
+        <div class="cl-head">
+          <span class="cl-date">Осень 2026</span>
+          <span class="cl-ver">v1.5</span>
+          <strong>Личный кабинет, рейтинги и аналитика</strong>
+        </div>
+        <ul class="cl-list">
+          <li>Добавлен личный кабинет в ЛС боту (<code>/start</code>) со статистикой и логами за 7 дней.</li>
+          <li>Запущены авто-ТОП 10 в 13:00 и 21:00 МСК, итоги месяца и график активности <code>/activity</code>.</li>
+          <li>Добавлена отмена МП с указанием причины и права модерации для администраторов.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <div class="feedback-card">
+      <div>
+        <h3>Есть идея или нашли баг?</h3>
+        <p>
+          Заполните короткую форму обратной связи (займёт 2 минуты) — ваши предложения помогают делать
+          Black Event быстрее, удобнее и стабильнее.
+        </p>
+      </div>
+      <a
+        class="btn btn-primary"
+        style="padding: 11px 18px; font-size: 14px;"
+        href="https://forms.gle/8kX27HJJ7rwGfYwS9"
+        target="_blank"
+        rel="noopener"
+        onclick="if (typeof ym === 'function') ym(114958219, 'reachGoal', 'open_feedback');"
+      >
+        Оставить отзыв →
+      </a>
     </div>
   </section>
 
