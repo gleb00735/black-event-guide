@@ -20,18 +20,8 @@
 <meta name="twitter:title" content="Black Event — Инструктаж по работе с ботом" />
 <meta name="twitter:description" content="Как создать МП за 4 строки, список всех команд (/start, /mylogs, /top), расписание отчётов и FAQ." />
 <meta name="twitter:image" content="https://gleb00735.github.io/black-event-guide/og-preview.png" />
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114958219', 'ym');
-
-    ym(114958219, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<!-- /Yandex.Metrika counter -->
+<!-- Umami Analytics (privacy-friendly, cookie-free) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b4c20773-a8f1-448f-ba41-e7e046340157"></script>
 <style>
   :root {
     --bg: #F6F7F8;
@@ -641,37 +631,9 @@
     z-index: 100;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* Cookie / Metrika notice */
-  .cookie-banner {
-    position: fixed;
-    left: 20px;
-    right: 20px;
-    bottom: 20px;
-    max-width: 560px;
-    margin: 0 auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 16px;
-    box-shadow: var(--shadow-md);
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    z-index: 90;
-    font-size: 13px;
-    color: var(--text-2);
-  }
-  .cookie-banner.show { display: flex; }
-  @media (max-width: 540px) {
-    .cookie-banner { flex-direction: column; align-items: stretch; text-align: left; }
-    .cookie-banner .btn { justify-content: center; }
-  }
 </style>
 </head>
 <body>
-<noscript><div><img src="https://mc.yandex.ru/watch/114958219" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 
 <nav class="nav">
   <div class="nav-inner">
@@ -1032,7 +994,7 @@
         href="https://forms.gle/8kX27HJJ7rwGfYwS9"
         target="_blank"
         rel="noopener"
-        onclick="if (typeof ym === 'function') ym(114958219, 'reachGoal', 'open_feedback');"
+        onclick="if (window.umami) umami.track('open_feedback');"
       >
         Оставить отзыв →
       </a>
@@ -1050,13 +1012,6 @@
 
 <div id="toast" class="toast">Скопировано</div>
 
-<div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Уведомление о Яндекс.Метрике">
-  <div>
-    На этой странице используется <strong>Яндекс.Метрика</strong> (cookie) для обезличенной статистики посещений и улучшения руководства.
-  </div>
-  <button class="btn btn-primary" style="white-space:nowrap;" onclick="acceptMetrikaNotice()">Понятно</button>
-</div>
-
 <script>
 function initTheme() {
   const saved = localStorage.getItem("be_guide_theme") || "light";
@@ -1066,18 +1021,7 @@ function initTheme() {
 function toggleTheme() {
   const cur = document.documentElement.getAttribute("data-theme") || "light";
   localStorage.setItem("be_guide_theme", cur === "dark" ? "light" : "dark");
-  function initMetrikaNotice() {
-  if (!localStorage.getItem("be_metrika_notice_ok")) {
-    document.getElementById("cookieBanner").classList.add("show");
-  }
-}
-function acceptMetrikaNotice() {
-  localStorage.setItem("be_metrika_notice_ok", "1");
-  document.getElementById("cookieBanner").classList.remove("show");
-}
-
-initTheme();
-initMetrikaNotice();
+  initTheme();
 }
 
 let toastTimer;
@@ -1090,8 +1034,8 @@ function showToast(msg) {
 }
 function copyText(txt, msg) {
   navigator.clipboard.writeText(txt).then(() => showToast(msg || "Скопировано: " + txt.trim()));
-  if (typeof ym === "function") {
-    ym(114958219, "reachGoal", msg ? "copy_template" : "copy_command");
+  if (window.umami) {
+    umami.track(msg ? "copy_template" : "copy_command", { value: txt.trim() });
   }
 }
 
@@ -1101,7 +1045,7 @@ function demoDone() {
   st.textContent = "✅ МП проведено • засчитано в статистику";
   document.getElementById("demoBtns").style.display = "none";
   document.getElementById("demoReset").style.display = "inline-block";
-  if (typeof ym === "function") ym(114958219, "reachGoal", "demo_done");
+  if (window.umami) umami.track("demo_done");
 }
 function demoCancel() {
   const st = document.getElementById("demoStatus");
@@ -1109,7 +1053,7 @@ function demoCancel() {
   st.textContent = "⛔ Отменено • причина: «Недостаточно игроков»";
   document.getElementById("demoBtns").style.display = "none";
   document.getElementById("demoReset").style.display = "inline-block";
-  if (typeof ym === "function") ym(114958219, "reachGoal", "demo_cancel");
+  if (window.umami) umami.track("demo_cancel");
 }
 function demoReset() {
   const st = document.getElementById("demoStatus");
@@ -1127,18 +1071,7 @@ function filterCmds() {
   });
 }
 
-function initMetrikaNotice() {
-  if (!localStorage.getItem("be_metrika_notice_ok")) {
-    document.getElementById("cookieBanner").classList.add("show");
-  }
-}
-function acceptMetrikaNotice() {
-  localStorage.setItem("be_metrika_notice_ok", "1");
-  document.getElementById("cookieBanner").classList.remove("show");
-}
-
 initTheme();
-initMetrikaNotice();
 </script>
 </body>
 </html>
