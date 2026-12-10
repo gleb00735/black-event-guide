@@ -113,21 +113,12 @@
   }
 
   .eyebrow {
-    display: inline-block;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.45);
     margin-bottom: 18px;
-    cursor: pointer;
-    user-select: none;
-    font-variant-numeric: tabular-nums;
-    transition: color 0.2s ease;
-  }
-
-  .eyebrow:hover {
-    color: rgba(255, 255, 255, 0.9);
   }
 
   h1 {
@@ -140,6 +131,8 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: 16px;
+    cursor: pointer;
+    user-select: none;
   }
 
   p {
@@ -207,8 +200,8 @@
   <div class="bg-noise" aria-hidden="true"></div>
 
   <main>
-    <div class="eyebrow" id="brand-scramble" data-text="Black Event">Black Event</div>
-    <h1>Инструктаж временно недоступен</h1>
+    <div class="eyebrow">Black Event</div>
+    <h1 id="title-scramble" data-text="Инструктаж временно недоступен">Инструктаж временно недоступен</h1>
     <p>Обновляю документацию по боту. Скоро все будет работать.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://vk.com/club235351758" target="_blank" rel="noopener">Сообщество ВК</a>
@@ -218,19 +211,18 @@
 
   <script>
     (function () {
-      const el = document.getElementById("brand-scramble");
+      const el = document.getElementById("title-scramble");
       if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       const target = el.dataset.text || el.textContent;
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/•_#";
-      let frameId = null;
+      const chars = "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯабвгдежзиклмнопрстуфхцчшщэюя0123456789/_#";
+      let timerId = null;
 
       function scramble() {
-        if (frameId) cancelAnimationFrame(frameId);
+        if (timerId) clearInterval(timerId);
         let iteration = 0;
-        const step = 0.35;
 
-        function tick() {
+        timerId = setInterval(() => {
           el.textContent = target
             .split("")
             .map((ch, idx) => {
@@ -240,16 +232,13 @@
             })
             .join("");
 
-          iteration += step;
-          if (iteration <= target.length) {
-            frameId = requestAnimationFrame(tick);
-          } else {
+          iteration += 0.45;
+          if (iteration >= target.length) {
             el.textContent = target;
-            frameId = null;
+            clearInterval(timerId);
+            timerId = null;
           }
-        }
-
-        frameId = requestAnimationFrame(tick);
+        }, 45);
       }
 
       scramble();
